@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Opportunity status and manual retry</title>
+  <desc id="desc">The Opportunity LWC reads status or requests a retry through the Apex controller. The controller applies sharing and user-mode reads, verifies retry permission and budget, then rejects the action or queues and publishes a dispatch event for the subscriber and batch.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .title { font-size: 25px; font-weight: 700; }
+      .lane { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+      .lane-title { font-size: 19px; font-weight: 700; }
+      .node { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+      .event { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+      .decision { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+      .failure { fill: #fff1f2; stroke: #be123c; stroke-width: 2; }
+      .edge { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .dashed { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#arrow); }
+      .label { font-size: 17px; }
+      .small { font-size: 15px; }
+      .tag { font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+  <text x="40" y="40" class="title">T6 · Opportunity status and manual retry</text>
+  <rect x="30" y="65" width="260" height="485" rx="14" class="lane"/>
+  <text x="52" y="98" class="lane-title">Browser</text>
+  <rect x="320" y="65" width="850" height="485" rx="14" class="lane"/>
+  <text x="342" y="98" class="lane-title">Apex controller transaction</text>
+
+  <path d="M255 248 H375" class="edge"/>
+  <path d="M585 248 H650" class="edge"/>
+  <path d="M820 220 H900 V160 H955" class="edge"/>
+  <path d="M820 276 H900 V340 H955" class="edge"/>
+  <path d="M1060 382 V430 H755" class="edge"/>
+  <path d="M855 463 H955" class="edge"/>
+  <path d="M460 360 V415" class="dashed"/>
+  <text x="869" y="205" class="tag">No</text>
+  <text x="869" y="315" class="tag">Yes</text>
+  <text x="885" y="417" class="small">publish</text>
+
+  <rect x="55" y="210" width="200" height="78" rx="10" class="node"/>
+  <text x="155" y="239" class="label" text-anchor="middle">
+    <tspan x="155">Opportunity LWC</tspan>
+    <tspan x="155" dy="22">status / retry action</tspan>
+  </text>
+  <rect x="375" y="190" width="210" height="116" rx="10" class="node"/>
+  <text x="480" y="220" class="label" text-anchor="middle">
+    <tspan x="480">ProvisioningController</tspan>
+    <tspan x="480" dy="22">with sharing</tspan>
+    <tspan x="480" dy="22">user-mode status read</tspan>
+  </text>
+  <polygon points="735,188 820,248 735,308 650,248" class="decision"/>
+  <text x="735" y="235" class="small" text-anchor="middle">
+    <tspan x="735">Retryable?</tspan>
+    <tspan x="735" dy="20">permission +</tspan>
+    <tspan x="735" dy="20">budget valid?</tspan>
+  </text>
+  <rect x="955" y="120" width="180" height="80" rx="10" class="failure"/>
+  <text x="1045" y="150" class="label" text-anchor="middle">
+    <tspan x="1045">Reject retry</tspan>
+    <tspan x="1045" dy="22">no state change</tspan>
+  </text>
+  <rect x="955" y="300" width="180" height="82" rx="10" class="event"/>
+  <text x="1045" y="329" class="small" text-anchor="middle">
+    <tspan x="1045">Set request Queued</tspan>
+    <tspan x="1045" dy="21">publish dispatch event</tspan>
+  </text>
+  <rect x="650" y="430" width="205" height="68" rx="10" class="event"/>
+  <text x="752" y="457" class="small" text-anchor="middle">
+    <tspan x="752">Request dispatch event</tspan>
+    <tspan x="752" dy="20">after commit</tspan>
+  </text>
+  <rect x="955" y="430" width="180" height="68" rx="10" class="node"/>
+  <text x="1045" y="457" class="small" text-anchor="middle">
+    <tspan x="1045">Subscriber starts</tspan>
+    <tspan x="1045" dy="20">scope-one batch</tspan>
+  </text>
+  <rect x="375" y="415" width="210" height="68" rx="10" class="service"/>
+  <text x="480" y="442" class="small" text-anchor="middle">
+    <tspan x="480">Opportunity-related</tspan>
+    <tspan x="480" dy="20">request / attempts</tspan>
+  </text>
+  <text x="482" y="395" class="small">user-mode query</text>
+</svg>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites>
+    <testsuite
+    name="force.apex"
+    timestamp="2026-12-14T00:52:23.000Z"
+    hostname="https://creative-shark-ls3mke-dev-ed.trailblaze.my.salesforce.com"
+    tests="24"
+    failures="0"
+    errors="0"
+    time="25.10"
+  >
+        <properties>
+            <property name="outcome" value="Successful" />
+            <property name="testsRan" value="24" />
+            <property name="passing" value="24" />
+            <property name="failing" value="0" />
+            <property name="skipped" value="0" />
+            <property name="passRate" value="100%" />
+            <property name="failRate" value="0%" />
+            <property name="testStartTime" value="Mon Dec 14 2026 6:22:23 AM" />
+            <property name="testSetupTimeInMs" value="370" />
+            <property name="testExecutionTime" value="25.10 s" />
+            <property name="testTotalTime" value="25.47 s" />
+            <property name="commandTime" value="0.90 s" />
+            <property
+        name="hostname"
+        value="https://creative-shark-ls3mke-dev-ed.trailblaze.my.salesforce.com"
+      />
+            <property name="orgId" value="00Dd200000ugnKDEAY" />
+            <property
+        name="username"
+        value="hitesh.khatri@creative-shark-ls3mke.com"
+      />
+            <property name="testRunId" value="707d200001LYTEm" />
+            <property name="userId" value="005d200000X4gyXAAR" />
+            <property name="coveredLines" value="705" />
+            <property name="testRunCoverage" value="80%" />
+            <property name="orgWideCoverage" value="80%" />
+        </properties>
+        <testcase
+      name="backfillBatchProcessesClosedWonOpportunity"
+      classname="ProvisioningWorkflowTest"
+      time="2.29"
+    >
+        </testcase>
+        <testcase
+      name="batchRecordsCalloutExceptionAsRetryableFailure"
+      classname="ProvisioningWorkflowTest"
+      time="0.35"
+    >
+        </testcase>
+        <testcase
+      name="batchRecordsSuccessfulCallout"
+      classname="ProvisioningWorkflowTest"
+      time="0.89"
+    >
+        </testcase>
+        <testcase
+      name="batchRejectsRequestWithoutProducts"
+      classname="ProvisioningWorkflowTest"
+      time="0.20"
+    >
+        </testcase>
+        <testcase
+      name="bulkCloseCreatesOneRequestPerEligibleOpportunity"
+      classname="ProvisioningWorkflowTest"
+      time="7.06"
+    >
+        </testcase>
+        <testcase
+      name="classifiesRetryableAndPermanentResponses"
+      classname="ProvisioningWorkflowTest"
+      time="0.42"
+    >
+        </testcase>
+        <testcase
+      name="closesWonOpportunityOnceAndUsesBusinessKey"
+      classname="ProvisioningWorkflowTest"
+      time="0.94"
+    >
+        </testcase>
+        <testcase
+      name="dispatchEventStartsCalloutBatch"
+      classname="ProvisioningWorkflowTest"
+      time="1.53"
+    >
+        </testcase>
+        <testcase
+      name="oldDuplicateAndOutOfOrderResponsesDoNotRegressState"
+      classname="ProvisioningWorkflowTest"
+      time="0.46"
+    >
+        </testcase>
+        <testcase
+      name="preventsCustomerKeyChangesAfterCloseWon"
+      classname="ProvisioningWorkflowTest"
+      time="0.48"
+    >
+        </testcase>
+        <testcase
+      name="preventsProductChangesAfterCloseWon"
+      classname="ProvisioningWorkflowTest"
+      time="0.29"
+    >
+        </testcase>
+        <testcase
+      name="repeatedRequestEventsAreDeduplicated"
+      classname="ProvisioningWorkflowTest"
+      time="0.28"
+    >
+        </testcase>
+        <testcase
+      name="responsePlatformEventInvokesSubscriber"
+      classname="ProvisioningWorkflowTest"
+      time="1.02"
+    >
+        </testcase>
+        <testcase
+      name="schedulerRecoversStaleProcessingRequest"
+      classname="ProvisioningWorkflowTest"
+      time="0.71"
+    >
+        </testcase>
+        <testcase
+      name="statusViewReportsNotRequested"
+      classname="ProvisioningWorkflowTest"
+      time="0.14"
+    >
+        </testcase>
+        <testcase
+      name="supportsFiveHundredLineItems"
+      classname="ProvisioningWorkflowTest"
+      time="6.14"
+    >
+        </testcase>
+        <testcase
+      name="unauthorizedUserCannotRetry"
+      classname="ProvisioningWorkflowTest"
+      time="0.86"
+    >
+        </testcase>
+        <testcase
+      name="acceptedResponseWaitsForCallback"
+      classname="HttpProvisioningGatewayTest"
+      time="0.07"
+    >
+        </testcase>
+        <testcase
+      name="sendsIdempotencyKeyAndClassifiesServiceOutcomes"
+      classname="HttpProvisioningGatewayTest"
+      time="0.01"
+    >
+        </testcase>
+        <testcase
+      name="enforcesMaximumLoopCount"
+      classname="ProvisioningTriggerControlTest"
+      time="0.89"
+    >
+        </testcase>
+        <testcase
+      name="managesHandlerBypasses"
+      classname="ProvisioningTriggerControlTest"
+      time="0.02"
+    >
+        </testcase>
+        <testcase
+      name="readsMetadataAndDefaultsMissingControlsToEnabled"
+      classname="ProvisioningTriggerControlTest"
+      time="0.02"
+    >
+        </testcase>
+        <testcase
+      name="rejectsRunOutsideTriggerContext"
+      classname="ProvisioningTriggerControlTest"
+      time="0.02"
+    >
+        </testcase>
+    </testsuite>
+</testsuites>

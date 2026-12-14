@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Provisioning_Identity_Immutable</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(StageName, "Closed Won"),
+    ISPICKVAL(PRIORVALUE(StageName), "Closed Won"),
+    OR(
+        ISCHANGED(Provisioning_Business_Key__c),
+        ISCHANGED(Commercial_Version__c),
+        ISCHANGED(AccountId)
+    )
+)</errorConditionFormula>
+    <errorMessage
+  >Reopen the Opportunity before changing its provisioning business key or commercial version.</errorMessage>
+    <errorDisplayField>Commercial_Version__c</errorDisplayField>
+</ValidationRule>

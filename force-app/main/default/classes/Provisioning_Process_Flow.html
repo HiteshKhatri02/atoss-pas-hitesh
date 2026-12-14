@@ -1,0 +1,356 @@
+<style>
+  :root {
+    color-scheme: light dark;
+    --page-bg: #f3f5f8;
+    --lane-bg: #ffffff;
+    --node-bg: #ffffff;
+    --text-color: #17212b;
+    --muted-text: #4b5563;
+    --border-color: #64748b;
+    --success-color: #1a7f37;
+    --accepted-color: #0969da;
+    --retry-color: #9a6700;
+    --failure-color: #cf222e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #111827;
+      --lane-bg: #1b2432;
+      --node-bg: #263244;
+      --text-color: #f3f4f6;
+      --muted-text: #cbd5e1;
+      --border-color: #8793a5;
+      --success-color: #3fb950;
+      --accepted-color: #58a6ff;
+      --retry-color: #d29922;
+      --failure-color: #f85149;
+    }
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+    background-color: var(--page-bg);
+    color: var(--text-color);
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .process {
+    box-sizing: border-box;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: var(--page-bg);
+    color: var(--text-color);
+  }
+
+  .process p {
+    color: var(--muted-text);
+  }
+  .diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: var(--page-bg);
+  }
+  .lane {
+    fill: var(--lane-bg);
+    stroke: var(--border-color);
+    stroke-width: 1.5;
+  }
+  .node {
+    fill: var(--node-bg);
+    stroke: var(--border-color);
+    stroke-width: 2;
+  }
+  .decision {
+    fill: var(--node-bg);
+    stroke: var(--border-color);
+    stroke-width: 2;
+  }
+  .lane-title {
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--text-color);
+  }
+  .node-title {
+    font-size: 16px;
+    font-weight: 700;
+    fill: var(--text-color);
+  }
+  .node-text {
+    font-size: 13px;
+    fill: var(--muted-text);
+  }
+  .connector {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 2;
+    marker-end: url(#arrow);
+  }
+  .bus {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 2;
+  }
+  .arrowhead {
+    fill: var(--border-color);
+  }
+  .success {
+    stroke: var(--success-color);
+  }
+  .accepted {
+    stroke: var(--accepted-color);
+  }
+  .retry {
+    stroke: var(--retry-color);
+  }
+  .failure {
+    stroke: var(--failure-color);
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--text-color);
+  }
+</style>
+
+<div class="process">
+  <h1>Deal-to-provisioning process</h1>
+  <p>
+    A deal is sent when it is Closed Won and has the required customer,
+    commercial, and product data. Every outcome is recorded so users can see
+    what happened.
+  </p>
+
+  <svg
+    class="diagram"
+    viewBox="0 0 1160 1080"
+    role="img"
+    aria-labelledby="flow-title flow-desc"
+  >
+    <title id="flow-title">Salesforce customer provisioning process</title>
+    <desc id="flow-desc">
+      Sales prepares a qualified deal. Salesforce creates and dispatches a
+      provisioning request. The external service returns success, acceptance, or
+      failure; Salesforce records the outcome and handles retries or callbacks.
+    </desc>
+    <defs>
+      <marker
+        id="arrow"
+        markerWidth="10"
+        markerHeight="10"
+        refX="8"
+        refY="5"
+        orient="auto"
+      >
+        <path class="arrowhead" d="M0,0 L10,5 L0,10 z"></path>
+      </marker>
+    </defs>
+
+    <rect class="lane" x="15" y="15" width="1130" height="140" rx="10"></rect>
+    <text class="lane-title" x="35" y="42">1 · Sales prepares the deal</text>
+
+    <rect class="lane" x="15" y="170" width="1130" height="280" rx="10"></rect>
+    <text class="lane-title" x="35" y="197">
+      2 · Salesforce checks eligibility and creates the request
+    </text>
+
+    <rect class="lane" x="15" y="465" width="1130" height="245" rx="10"></rect>
+    <text class="lane-title" x="35" y="492">
+      3 · Salesforce dispatches to the provisioning service
+    </text>
+
+    <rect class="lane" x="15" y="725" width="1130" height="345" rx="10"></rect>
+    <text class="lane-title" x="35" y="752">
+      4 · Salesforce records the outcome and shows status
+    </text>
+
+    <path class="connector" d="M580 135 V175"></path>
+    <path class="connector" d="M470 220 H315 V350 H285"></path>
+    <text class="tag" x="330" y="213">NO — fix the missing data</text>
+    <path class="connector" d="M580 265 V305"></path>
+    <text class="tag" x="592" y="290">YES</text>
+
+    <path class="connector" d="M600 395 V500"></path>
+    <path class="connector" d="M820 550 H860"></path>
+    <path class="connector" d="M990 600 V755"></path>
+    <path class="bus" d="M160 755 H1015"></path>
+    <path class="connector" d="M160 755 V790"></path>
+    <path class="connector" d="M445 755 V790"></path>
+    <path class="connector" d="M730 755 V790"></path>
+    <path class="connector" d="M1015 755 V790"></path>
+
+    <rect class="node" x="330" y="55" width="500" height="80" rx="12"></rect>
+    <text class="node-title" x="580" y="84" text-anchor="middle">
+      Prepare Account + Opportunity
+    </text>
+    <text class="node-text" x="580" y="108" text-anchor="middle">
+      Customer key · business key · commercial version · valid product lines
+    </text>
+
+    <polygon
+      class="decision"
+      points="580,175 690,220 580,265 470,220"
+    ></polygon>
+    <text class="node-title" x="580" y="216" text-anchor="middle">
+      Closed Won
+    </text>
+    <text class="node-text" x="580" y="236" text-anchor="middle">
+      and eligible?
+    </text>
+
+    <rect
+      class="node failure"
+      x="35"
+      y="305"
+      width="250"
+      height="90"
+      rx="12"
+    ></rect>
+    <text class="node-title" x="160" y="338" text-anchor="middle">
+      Not ready
+    </text>
+    <text class="node-text" x="160" y="362" text-anchor="middle">
+      Add keys, version, or valid products;
+    </text>
+    <text class="node-text" x="160" y="381" text-anchor="middle">
+      then close the deal as Won.
+    </text>
+
+    <rect class="node" x="330" y="305" width="540" height="90" rx="12"></rect>
+    <text class="node-title" x="600" y="338" text-anchor="middle">
+      Create one durable provisioning request
+    </text>
+    <text class="node-text" x="600" y="362" text-anchor="middle">
+      One request per business key + commercial version;
+    </text>
+    <text class="node-text" x="600" y="381" text-anchor="middle">
+      publish the dispatch event after commit.
+    </text>
+
+    <rect class="node" x="340" y="500" width="480" height="100" rx="12"></rect>
+    <text class="node-title" x="580" y="533" text-anchor="middle">
+      Batch Apex · one request per scope
+    </text>
+    <text class="node-text" x="580" y="557" text-anchor="middle">
+      Validate and freeze the payload; use the same
+    </text>
+    <text class="node-text" x="580" y="577" text-anchor="middle">
+      idempotency key for every attempt.
+    </text>
+
+    <rect class="node" x="860" y="500" width="260" height="100" rx="12"></rect>
+    <text class="node-title" x="990" y="533" text-anchor="middle">
+      External service
+    </text>
+    <text class="node-text" x="990" y="557" text-anchor="middle">
+      POST via Named Credential
+    </text>
+    <text class="node-text" x="990" y="577" text-anchor="middle">
+      Provisioning_Service
+    </text>
+
+    <text class="node-text" x="840" y="535" text-anchor="middle">HTTP</text>
+    <text class="node-text" x="990" y="735" text-anchor="middle">
+      Service outcome
+    </text>
+
+    <rect
+      class="node success"
+      x="35"
+      y="790"
+      width="250"
+      height="130"
+      rx="12"
+    ></rect>
+    <text class="node-title" x="160" y="824" text-anchor="middle">Success</text>
+    <text class="node-text" x="160" y="850" text-anchor="middle">
+      Record the successful attempt
+    </text>
+    <text class="node-text" x="160" y="872" text-anchor="middle">
+      and mark the request Succeeded.
+    </text>
+
+    <rect
+      class="node accepted"
+      x="320"
+      y="790"
+      width="250"
+      height="130"
+      rx="12"
+    ></rect>
+    <text class="node-title" x="445" y="824" text-anchor="middle">
+      Accepted (202)
+    </text>
+    <text class="node-text" x="445" y="850" text-anchor="middle">
+      Keep the request Processing;
+    </text>
+    <text class="node-text" x="445" y="872" text-anchor="middle">
+      wait for a correlated response event.
+    </text>
+
+    <rect
+      class="node retry"
+      x="605"
+      y="790"
+      width="250"
+      height="130"
+      rx="12"
+    ></rect>
+    <text class="node-title" x="730" y="824" text-anchor="middle">
+      Retryable failure
+    </text>
+    <text class="node-text" x="730" y="850" text-anchor="middle">
+      Schedule a retry when due;
+    </text>
+    <text class="node-text" x="730" y="872" text-anchor="middle">
+      reconciler retries up to 3 attempts.
+    </text>
+
+    <rect
+      class="node failure"
+      x="890"
+      y="790"
+      width="250"
+      height="130"
+      rx="12"
+    ></rect>
+    <text class="node-title" x="1015" y="824" text-anchor="middle">
+      Permanent failure
+    </text>
+    <text class="node-text" x="1015" y="850" text-anchor="middle">
+      Stop automatic retries; correct
+    </text>
+    <text class="node-text" x="1015" y="872" text-anchor="middle">
+      the cause before a new version.
+    </text>
+
+    <path
+      class="bus"
+      d="M160 920 V950 M445 920 V950 M730 920 V950 M1015 920 V950 M160 950 H1015"
+    ></path>
+    <path class="connector" d="M580 950 V985"></path>
+
+    <rect class="node" x="330" y="985" width="500" height="65" rx="12"></rect>
+    <text class="node-title" x="580" y="1013" text-anchor="middle">
+      Status and attempt history appear on the Opportunity
+    </text>
+    <text class="node-text" x="580" y="1035" text-anchor="middle">
+      Manual retry requires permission and remaining retry budget.
+    </text>
+  </svg>
+
+  <p>
+    <strong>Key rule:</strong> product lines and provisioning identity are
+    frozen for a Won commercial version. Retries reuse the same idempotency key
+    so the service can safely recognize duplicate submissions.
+  </p>
+</div>

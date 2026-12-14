@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Scheduled reconciliation and recovery</title>
+  <desc id="desc">The scheduled reconciler reviews durable requests. Stale queued requests and due retries are republished. Processing timeouts close the attempt, retry when budget remains, or become exhausted without another automatic attempt.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .title { font-size: 25px; font-weight: 700; }
+      .lane { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+      .lane-title { font-size: 19px; font-weight: 700; }
+      .node { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+      .event { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+      .decision { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+      .failure { fill: #fff1f2; stroke: #be123c; stroke-width: 2; }
+      .edge { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .label { font-size: 17px; }
+      .small { font-size: 15px; }
+      .tag { font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+  <text x="40" y="40" class="title">T5 · Scheduled reconciliation (every minute)</text>
+  <rect x="30" y="65" width="1140" height="545" rx="14" class="lane"/>
+
+  <path d="M250 320 H350" class="edge"/>
+  <path d="M590 320 H665 V205 H720" class="edge"/>
+  <path d="M590 320 H665 V430 H720" class="edge"/>
+  <path d="M940 205 H995" class="edge"/>
+  <path d="M940 430 H985" class="edge"/>
+  <path d="M1145 430 H1160 V135 H1070 V155" class="edge"/>
+  <path d="M1065 480 V520" class="edge"/>
+  <text x="610" y="304" class="tag">inspect</text>
+  <text x="953" y="190" class="tag">stale / due</text>
+  <text x="950" y="414" class="tag">timed out</text>
+  <text x="1150" y="410" class="tag">Yes</text>
+  <text x="1080" y="505" class="tag">No</text>
+
+  <rect x="55" y="278" width="195" height="84" rx="10" class="node"/>
+  <text x="152" y="307" class="label" text-anchor="middle">
+    <tspan x="152">Durable request</tspan>
+    <tspan x="152" dy="23">and attempt records</tspan>
+  </text>
+  <rect x="350" y="278" width="240" height="84" rx="10" class="node"/>
+  <text x="470" y="307" class="label" text-anchor="middle">
+    <tspan x="470">Scheduled reconciler</tspan>
+    <tspan x="470" dy="23">checks bounded record sets</tspan>
+  </text>
+  <rect x="720" y="155" width="220" height="100" rx="10" class="decision"/>
+  <text x="830" y="185" class="label" text-anchor="middle">
+    <tspan x="830">Stale Queued</tspan>
+    <tspan x="830" dy="23">or retry is due</tspan>
+  </text>
+  <rect x="995" y="155" width="150" height="103" rx="10" class="event"/>
+  <text x="1070" y="184" class="small" text-anchor="middle">
+    <tspan x="1070">Republish</tspan>
+    <tspan x="1070" dy="21">dispatch event</tspan>
+    <tspan x="1070" dy="21">to subscriber</tspan>
+  </text>
+  <rect x="720" y="380" width="220" height="100" rx="10" class="node"/>
+  <text x="830" y="408" class="small" text-anchor="middle">
+    <tspan x="830">Processing timeout</tspan>
+    <tspan x="830" dy="21">close attempt as</tspan>
+    <tspan x="830" dy="21">PROCESSING_TIMEOUT</tspan>
+  </text>
+  <polygon points="1065,380 1145,430 1065,480 985,430" class="decision"/>
+  <text x="1065" y="426" class="small" text-anchor="middle">
+    <tspan x="1065">Retry budget</tspan>
+    <tspan x="1065" dy="19">remains?</tspan>
+  </text>
+  <rect x="955" y="520" width="190" height="64" rx="10" class="failure"/>
+  <text x="1050" y="546" class="small" text-anchor="middle">
+    <tspan x="1050">Retryable Failure</tspan>
+    <tspan x="1050" dy="19">exhausted; stop</tspan>
+  </text>
+</svg>

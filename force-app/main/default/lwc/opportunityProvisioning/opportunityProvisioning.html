@@ -1,0 +1,79 @@
+<template>
+  <lightning-card title="Customer Provisioning" icon-name="standard:work_order">
+    <div class="slds-p-around_medium" aria-live="polite">
+      <template if:true={isLoading}>
+        <lightning-spinner
+          alternative-text="Loading provisioning status"
+        ></lightning-spinner>
+      </template>
+      <template if:true={errorMessage}>
+        <div class="slds-text-color_error" role="alert">{errorMessage}</div>
+      </template>
+      <template if:true={status}>
+        <dl class="slds-list_horizontal slds-wrap">
+          <dt class="slds-item_label slds-text-color_weak">Status</dt>
+          <dd class="slds-item_detail">{status.status}</dd>
+          <dt class="slds-item_label slds-text-color_weak">Correlation key</dt>
+          <dd class="slds-item_detail">
+            <div class="correlation-key-row">
+              <span class="correlation-key">{displayCorrelationKey}</span>
+              <template if:true={hasCorrelationKey}>
+                <lightning-button-icon
+                  icon-name={correlationKeyIcon}
+                  alternative-text={correlationKeyToggleLabel}
+                  title={correlationKeyToggleLabel}
+                  variant="bare"
+                  size="small"
+                  onclick={toggleCorrelationKey}
+                >
+                </lightning-button-icon>
+              </template>
+            </div>
+          </dd>
+          <dt class="slds-item_label slds-text-color_weak">Attempt count</dt>
+          <dd class="slds-item_detail">{status.attemptCount}</dd>
+          <dt class="slds-item_label slds-text-color_weak">Last attempt</dt>
+          <dd class="slds-item_detail">
+            <template if:true={status.lastAttempt}>
+              <lightning-formatted-date-time
+                value={status.lastAttempt}
+                year="numeric"
+                month="short"
+                day="2-digit"
+                hour="2-digit"
+                minute="2-digit"
+              >
+              </lightning-formatted-date-time>
+            </template>
+            <template if:false={status.lastAttempt}>-</template>
+          </dd>
+        </dl>
+        <template if:true={status.latestError}>
+          <div class="slds-m-top_small">
+            <p class="slds-text-title_bold">
+              Latest error ({status.latestErrorCode})
+            </p>
+            <p class="slds-text-color_error">{status.latestError}</p>
+          </div>
+        </template>
+        <template if:true={isNotRequested}>
+          <p class="slds-m-top_small slds-text-color_weak">
+            Verify the customer key, business key, version, and at least one
+            product. Reopen and close the Opportunity again after correcting
+            missing data.
+          </p>
+        </template>
+        <template if:true={status.canRetry}>
+          <lightning-button
+            class="slds-m-top_medium"
+            label="Retry provisioning"
+            variant="brand"
+            disabled={isRetrying}
+            onclick={handleRetry}
+          >
+          </lightning-button>
+        </template>
+      </template>
+    </div>
+  </lightning-card>
+</template>

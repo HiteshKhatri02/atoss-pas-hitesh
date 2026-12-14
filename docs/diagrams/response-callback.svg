@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Asynchronous provisioning response callback</title>
+  <desc id="desc">After an HTTP 202 response, the external service publishes a response Platform Event. Salesforce correlates it by idempotency key and attempt, ignores duplicate and stale callbacks, then applies success, retryable failure, or permanent failure.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .title { font-size: 25px; font-weight: 700; }
+      .lane { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+      .lane-title { font-size: 19px; font-weight: 700; }
+      .node { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+      .event { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+      .service { fill: #f1f5f9; stroke: #475569; stroke-width: 2; }
+      .success { fill: #ecfdf5; stroke: #047857; stroke-width: 2; }
+      .retry { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+      .failure { fill: #fff1f2; stroke: #be123c; stroke-width: 2; }
+      .edge { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .label { font-size: 17px; }
+      .small { font-size: 15px; }
+    </style>
+  </defs>
+  <text x="40" y="40" class="title">T4 · Asynchronous response callback</text>
+  <rect x="300" y="75" width="870" height="440" rx="14" class="lane"/>
+  <text x="325" y="108" class="lane-title">Salesforce response event subscriber transaction</text>
+
+  <path d="M260 230 H345" class="edge"/>
+  <path d="M565 230 H645" class="edge"/>
+  <path d="M795 302 V355 H425 V390" class="edge"/>
+  <path d="M795 302 V390" class="edge"/>
+  <path d="M795 355 H980 V390" class="edge"/>
+  <text x="288" y="214" class="small">publish after HTTP 202</text>
+  <text x="830" y="341" class="small">apply correlated outcome</text>
+
+  <rect x="40" y="190" width="220" height="80" rx="10" class="service"/>
+  <text x="150" y="220" class="label" text-anchor="middle">
+    <tspan x="150">External provisioning</tspan>
+    <tspan x="150" dy="23">service</tspan>
+  </text>
+  <rect x="345" y="190" width="220" height="80" rx="10" class="event"/>
+  <text x="455" y="220" class="label" text-anchor="middle">
+    <tspan x="455">Provisioning_Response__e</tspan>
+    <tspan x="455" dy="23">key + attempt + outcome</tspan>
+  </text>
+  <rect x="645" y="150" width="300" height="152" rx="10" class="node"/>
+  <text x="795" y="180" class="label" text-anchor="middle">
+    <tspan x="795">Correlate and lock</tspan>
+    <tspan x="795" dy="23">idempotency key + attempt</tspan>
+    <tspan x="795" dy="23">ignore duplicate response IDs</tspan>
+    <tspan x="795" dy="23">stale failures cannot regress state</tspan>
+  </text>
+
+  <rect x="335" y="390" width="180" height="78" rx="10" class="success"/>
+  <text x="425" y="420" class="label" text-anchor="middle">
+    <tspan x="425">Succeeded</tspan>
+    <tspan x="425" dy="22">terminal state</tspan>
+  </text>
+  <rect x="705" y="390" width="180" height="78" rx="10" class="retry"/>
+  <text x="795" y="420" class="label" text-anchor="middle">
+    <tspan x="795">Retryable Failure</tspan>
+    <tspan x="795" dy="22">retry if budget remains</tspan>
+  </text>
+  <rect x="890" y="390" width="220" height="78" rx="10" class="failure"/>
+  <text x="1000" y="420" class="label" text-anchor="middle">
+    <tspan x="1000">Permanent Failure</tspan>
+    <tspan x="1000" dy="22">terminal state</tspan>
+  </text>
+</svg>
