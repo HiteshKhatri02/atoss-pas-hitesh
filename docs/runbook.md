@@ -1,5 +1,35 @@
 # Deployment and operations runbook
 
+## Deployable components
+
+The deployable Salesforce source is under `force-app/main/default` and is the source of truth for the provisioning feature. It contains:
+
+- **Apex:** provisioning services, payload and idempotency-key builders, request/response subscribers, callout batch, reconciliation scheduler/backfill, trigger handlers, controller, and Apex tests (`classes/`).
+- **Triggers and events:** Account, Opportunity, and Opportunity Product triggers plus the request-dispatch and response Platform Events (`triggers/`, `objects/*__e/`).
+- **Data model and configuration:** Account/Opportunity provisioning fields; request and attempt objects; Custom Metadata types and default records; the retry custom permission (`objects/`, `customMetadata/`, `customPermissions/`).
+- **Access and UI:** `Provisioning_Integration` and `Provisioning_Customer_Success` permission sets, the `opportunityProvisioning` Lightning Web Component, page/layout metadata, and tabs (`permissionsets/`, `lwc/`, `flexipages/`, `layouts/`, `tabs/`).
+- **Subscriber run-as metadata:** `platformEventSubscriberConfigs/ProvisioningRequestSubscriberRunAs.platformEventSubscriberConfig-meta.xml`. Its `<user>` value is org-specific; replace it with the intended active runtime username for the target org before deploying. The current source points to Automated Process in the development org.
+
+Deploy the complete source tree when the target org should receive all metadata in `force-app/main/default`:
+
+```sh
+sf project deploy start --source-dir force-app/main/default --target-org <org-alias>
+```
+
+`manifest/package.xml` is a selective manifest, not a complete inventory of deployable source. In particular, it does not currently include Layout, FlexiPage, PlatformEventSubscriberConfig, or Tab metadata. If deploying by manifest, add the required component types/members or deploy those source directories separately. The wildcard Apex entries should also be reviewed against the target org before use.
+
+The destructive manifest removes legacy triggers and Queueables. Apply it only after the replacement source deploy succeeds:
+
+```sh
+sf project deploy start --manifest manifest/package.xml --post-destructive-changes manifest/destructiveChangesPost.xml --target-org <org-alias>
+```
+
+Review the deployment preview/result and confirm the target org before applying destructive changes. Keep credentials and environment-specific endpoints out of source metadata.
+
+### Runtime data prerequisites
+
+The product catalog and price books are Salesforce data, not deployable source metadata. For a product to appear in Opportunity **Add Products**, verify that the Product is active, it has an active `PricebookEntry` in the selected active price book, and the Opportunity uses that same price book. An active product and active entry are not sufficient if the price book itself is inactive. The NorthStar demo product currently has an active entry at 1,200, but the development org's Standard Price Book is inactive; activate it before expecting the product to appear in that picker's results.
+
 ## Deployment order
 
 1. Deploy fields, request/attempt objects, and both Platform Events.
